@@ -529,6 +529,7 @@ img { max-width: 100%; height: auto; }
 .gallery-frame img {
   display: block;
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -953,6 +954,7 @@ img { max-width: 100%; height: auto; }
 .modeler-os pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--code-bg); overflow-x: auto; font-size: 12.5px; }
 @media (max-width: 960px) { .modeler-os { grid-template-columns: minmax(0, 1fr); } }
 .modeler-gallery { max-width: 1120px; }
+.modeler-gallery-caption { margin-top: 14px; }
 .modeler-tools {
   display: grid;
   grid-template-columns: 250px minmax(0, 1fr);
