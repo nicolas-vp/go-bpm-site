@@ -1,6 +1,6 @@
 # AI agent in the modeler
 
-[go-bpm modeler](/en/modeler/) includes an MCP server. Claude Code, Cursor and other MCP clients can inspect open diagrams, including unsaved edits and selected elements, explain errors and propose changes. You approve each change in the modeler.
+[go-bpm modeler](/en/modeler/) includes an MCP server. Codex, Claude Code, Cursor and other MCP clients can inspect open diagrams, including unsaved edits and selected elements, explain errors and propose changes. You approve each change in the modeler.
 
 ## Requirements
 
@@ -15,6 +15,21 @@ Use a modeler build with MCP support, available from the dev channel since 31 Oc
 The enabled state is remembered for the next launch. Disable it with the same checkbox. The token authenticates the agent; generating a new token immediately invalidates the previous one.
 
 ## Connect a client
+
+### Codex CLI
+
+Run Codex on the same machine as Modeler. Enable MCP in the **AI agent** dialog and register the server.
+
+```bash
+codex mcp add go-bpm-modeler --url http://127.0.0.1:39190/mcp \
+  --bearer-token-env-var GO_BPM_MODELER_MCP_TOKEN
+```
+
+Set the `GO_BPM_MODELER_MCP_TOKEN` environment variable to the token shown in Modeler before launching Codex. Use the address in the dialog if you changed the port. Start a new Codex session and enter `/mcp` to check the connection.
+
+### ChatGPT web
+
+ChatGPT web needs a connection to the local server through [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). Your workspace must allow [custom MCP servers](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). The tunnel client must run on the same machine as Modeler, and requests to Modeler must include its bearer token. This setup requires separate tunnel configuration and connection testing in your workspace.
 
 ### Claude Code
 

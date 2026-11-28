@@ -1,6 +1,6 @@
 # AI-агент в моделере
 
-[go-bpm modeler](/modeler/) встраивает MCP-сервер. Через него AI-агент — Claude Code, Cursor или другой с поддержкой
+[go-bpm modeler](/modeler/) встраивает MCP-сервер. Через него AI-агент — Codex, Claude Code, Cursor или другой с поддержкой
 [Model Context Protocol](https://modelcontextprotocol.io) — работает со схемой вместе с вами: видит, что вы рисуете
 прямо сейчас, включая несохранённые изменения и выделенные элементы, отвечает на вопросы, находит ошибки и
 предлагает правки. Правка применяется, только если вы её подтвердите.
@@ -27,6 +27,21 @@
 подключить заново.
 
 ## Подключить агента
+
+### Codex CLI
+
+Запустите Codex на том же компьютере, где открыт Modeler. Включите MCP в окне «AI-агент» и добавьте сервер.
+
+```bash
+codex mcp add go-bpm-modeler --url http://127.0.0.1:39190/mcp \
+  --bearer-token-env-var GO_BPM_MODELER_MCP_TOKEN
+```
+
+Перед запуском Codex задайте переменную окружения `GO_BPM_MODELER_MCP_TOKEN` со значением токена из окна Modeler. Если порт изменён, возьмите адрес из того же окна. Начните новую сессию Codex и введите `/mcp`, чтобы проверить подключение.
+
+### ChatGPT в браузере
+
+Для доступа к локальному серверу из ChatGPT нужен [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). В рабочем пространстве должны быть разрешены [пользовательские MCP-серверы](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). Клиент туннеля должен работать на том же компьютере, что и Modeler, а запросы к Modeler должны передавать его Bearer-токен. Для этого сценария отдельно настраивают туннель и проверяют подключение в своём рабочем пространстве.
 
 ### Claude Code
 
