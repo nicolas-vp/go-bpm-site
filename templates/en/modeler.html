@@ -2,6 +2,25 @@
 <main id="main" class="modeler">
 <section class="demo-head"><div class="wrap"><p class="eyebrow">go-bpm modeler</p><h1>A BPMN and DMN editor for go-bpm</h1><p class="lead">A desktop app for Linux, Windows and macOS. The palette contains supported elements, properties use the generator's format, and diagrams follow its validation rules. Save <code>*.bpmn</code> and <code>*.dmn</code> files in your service's <code>process/</code> directory.</p><p class="modeler-src"><a href="https://github.com/nicolas-vp/go-bpm-modeler" rel="noopener">Source code on GitHub</a></p></div></section>
 <section class="wrap modeler-builds" data-downloads><p class="demo-note" data-downloads-status>Loading available builds…</p></section>
+<section class="section" id="modeler-updates">
+  <div class="wrap">
+    <h2 class="section-title">What's new in Modeler</h2>
+    <dl class="modeler-tools">
+      <dt>BPMN annotations</dt>
+      <dd>The palette's Decorations group offers Database, Document, File, JSON and Text annotations.
+        Use them to show where data is stored or which file a task passes along. Annotations are saved
+        in the BPMN file and have no effect on process execution.</dd>
+      <dt>Task width</dt>
+      <dd>Select a single task and use the toolbar buttons to widen or narrow it. Widen a task to fit
+        a long label, or narrow it to free up space on the diagram.</dd>
+      <dt>New BPMN colors</dt>
+      <dd>The element color menu now includes bright yellow, bright green, bright pink, turquoise and amber.</dd>
+      <dt>Reload from disk</dt>
+      <dd>If a BPMN or DMN file changes outside Modeler, click the reload button next to Save to refresh
+        the current tab. Modeler asks for confirmation before discarding unsaved edits.</dd>
+    </dl>
+  </div>
+</section>
 <section class="wrap modeler-install"><h2>Installation</h2><div class="modeler-os">
 <article><h3>Linux</h3><p>Choose x86-64 for conventional PCs or ARM64 for Raspberry Pi 4/5, ARM laptops and Linux virtual machines on Apple Silicon. Check with <code>uname -m</code>. Extract the archive and run <code>go-bpm-modeler</code>. GTK 3 and WebKitGTK 4.1 are required, available on Ubuntu 22.04+, Debian 12+ and Fedora. Also <a href="/en/docs/astra-linux/">tested on Astra Linux Special Edition 1.8.1.6</a>.</p><pre><code>sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0
 tar -xzf go-bpm-modeler-linux-amd64.tar.gz   # or linux-arm64
